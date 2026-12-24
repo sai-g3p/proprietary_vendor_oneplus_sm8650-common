@@ -490,6 +490,7 @@ PRODUCT_PACKAGES += \
     libWlanServiceJni \
     libadm \
     libadreno_app_profiles \
+    libadreno_compiler_cl \
     libadreno_utils \
     libadsp_default_listener \
     libadsprpc \
