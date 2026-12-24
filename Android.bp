@@ -1603,23 +1603,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-	name: "libcamera2ndk_vendor",
-	owner: "oneplus",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["proprietary/vendor/lib64/libcamera2ndk_vendor.so"],
-			shared_libs: ["libbinder_ndk", "libfmq", "libhidlbase", "libhardware", "libnativewindow", "liblog", "libutils", "libstagefright_foundation", "libcutils", "libcamera_metadata", "libmediandk", "android.frameworks.cameraservice.common-V1-ndk", "android.frameworks.cameraservice.device-V3-ndk", "android.frameworks.cameraservice.service-V3-ndk", "libc++", "libc", "libm", "libdl", ],
-		},
-	},
-	compile_multilib: "64",
-	prefer: true,
-	soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
 	name: "libcapiv2svacnnvendor",
 	owner: "oneplus",
 	strip: {
@@ -10945,15 +10928,6 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
-	name: "manifest_oplus_face.xml",
-	owner: "oneplus",
-	src: "proprietary/odm/etc/vintf/manifest/manifest_oplus_face.xml",
-	filename_from_src: true,
-	sub_dir: "vintf/manifest",
-	device_specific: true,
-}
-
-prebuilt_etc_xml {
 	name: "manifest_touch_aidl.xml",
 	owner: "oneplus",
 	src: "proprietary/odm/etc/vintf/manifest/manifest_touch_aidl.xml",
@@ -10969,6 +10943,23 @@ cc_prebuilt_binary {
 		android_arm64: {
 			srcs: ["proprietary/vendor/bin/ATFWD-daemon"],
 			shared_libs: ["libcutils", "libutils", "libqmi_cci", "libqmi", "libmdmdetect", "libqmi_client_qmux", "libqmi_client_helper", "libqmiservices", "liblog", "libavservices_minijail", "libqmi_common_so", "libbase", "libhidlbase", "vendor.qti.hardware.radio.atfwd-V1-ndk", "libbinder_ndk", "libc++", "libc", "libm", "libdl", ],
+		},
+	},
+	compile_multilib: "64",
+	strip: {
+		none: true,
+	},
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_binary {
+	name: "KmInstallKeybox",
+	owner: "oneplus",
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/bin/KmInstallKeybox"],
+			shared_libs: ["liblog", "libcutils", "libcrypto", "libkeymasterprovision", "libqmi_cci", "libqmi_common_so", "libkeymasterutils", "libkeymasterdeviceutils", "libqtikeymaster4", "libc++", "libc", "libm", "libdl", ],
 		},
 	},
 	compile_multilib: "64",
@@ -11607,6 +11598,30 @@ cc_prebuilt_binary {
 		none: true,
 	},
 	prefer: true,
+	soc_specific: true,
+}
+
+sh_binary {
+	name: "init.kernel.post_boot-cliffs_2_2_1",
+	owner: "oneplus",
+	src: "proprietary/vendor/bin/init.kernel.post_boot-cliffs_2_2_1.sh",
+	filename: "init.kernel.post_boot-cliffs_2_2_1.sh",
+	soc_specific: true,
+}
+
+sh_binary {
+	name: "init.kernel.post_boot-cliffs_2_3_0",
+	owner: "oneplus",
+	src: "proprietary/vendor/bin/init.kernel.post_boot-cliffs_2_3_0.sh",
+	filename: "init.kernel.post_boot-cliffs_2_3_0.sh",
+	soc_specific: true,
+}
+
+sh_binary {
+	name: "init.kernel.post_boot-cliffs_3_3_1",
+	owner: "oneplus",
+	src: "proprietary/vendor/bin/init.kernel.post_boot-cliffs_3_3_1.sh",
+	filename: "init.kernel.post_boot-cliffs_3_3_1.sh",
 	soc_specific: true,
 }
 
@@ -12622,24 +12637,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-	name: "vendor.oplus.hardware.biometrics.face@1.0-service",
-	owner: "oneplus",
-	target: {
-		android_arm64: {
-			srcs: ["proprietary/odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service"],
-			shared_libs: ["libbase_shim", "libbinder", "liblog", "libhidlbase", "libhidltransport", "libcutils", "libhardware", "libutils", "libbase", "libcamera2ndk_vendor", "libmediandk", "libnativewindow", "libui", "libbinder_ndk", "libdmabufheap", "android.hardware.biometrics.face-V3-ndk", "android.hardware.biometrics.common-V3-ndk", "vendor.oplus.hardware.osense.client-V1-ndk", "android.hardware.keymaster-V4-ndk", "libosenseaidlhalclient", "vendor.oplus.hardware.commondcs-V1-ndk", "libstfaceunlockocl", "libion", "libQSEEComAPI", "libsensorndkbridge", "libolc_vnd", "libc++", "libc", "libm", "libdl", ],
-		},
-	},
-	compile_multilib: "64",
-	strip: {
-		none: true,
-	},
-	prefer: true,
-	relative_install_path: "hw",
-	device_specific: true,
-}
-
-cc_prebuilt_binary {
 	name: "vendor.oplus.hardware.charger-V11-service",
 	owner: "oneplus",
 	target: {
@@ -12942,11 +12939,5 @@ install_symlink {
 	soc_specific: true,
 	installed_location: "lib64/rfs/dsp/libworker_pool.so",
 	symlink_target: "/vendor/lib/rfsa/adsp/libworker_pool.so",
-}
-
-cc_library_shared {
-	name: "libstfaceunlockocl",
-	compile_multilib: "64",
-	device_specific: true,
 }
 
